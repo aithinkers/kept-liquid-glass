@@ -29,7 +29,7 @@ const LGdoc={addEventListener(type,fn,opt){
    these has to clear 3:1 against white — which is why they are the system's
    accents pulled a step down rather than the raw #FF8700 / #08A0F7 / #12CDD9,
    none of which carry white type. */
-const AV={J:'#A85500',T:'#0A72B8',M:'#0C7F58',E:'#8C3A98',D:'#8A6208',R:'#0A7D86',
+const AV={J:'#C25400',T:'#0A6FE0',M:'#1B8236',E:'#A32CC4',D:'#B25F00',R:'#007E8A',
           A:'#C2334F',K:'#525298',P:'#5C5CA2',N:'#0E7C8A',S:'#A03BB0',L:'#1A7A5C'};
 const F=(n,i,e)=>({n,i,c:AV[i]||'#C24600',e:e||''});
 /* email is optional on purpose: the attendee popover has to show both states,
@@ -9150,14 +9150,14 @@ function atoolsMenu(){
 // Renders the settings screens. 
 
 /* ══════════════════════════════════ settings ══════════════════════════════════ */
-const SNAV=[['PERSONAL',[['general','General','gear'],['profile','Profile','user'],['perms','Permissions','shield'],['notifs','Notifications','bell'],['hotkeys','Hotkeys','kbd']]],
- ['CONNECTIONS',[['accts','Accounts & connectors','plug'],['providers','AI providers','chip']]],
- ['MEETINGS',[['capture','Capture & recording','rec'],['autorec','Auto-record & folders','cal'],['trans','Transcription','wave2'],['ainotes','AI notes','notes']]],
- ['TOOLS',[['tasks','Tasks','checkc'],['stt','Speech to Text','mic'],['voice','Voice conversation','speak'],['assistant','AI Assistant','spark']]],
- ['WORKSPACE',[['teams','Teams & sharing','people'],['emails','Emails to others','mail'],['privacy','Privacy & data','lock'],['plan','Plan & usage','card']]],
- ['HOME & PEOPLE',[['x4home','Home and sidebar','layout'],['x4people','People data','shield'],['x4about','About this prototype','info']]],
- ['HELP',[['help','Help & about','help']]],
- ['DEMO',[['components','Notifications & dialogs','sliders']]]];
+const SNAV=[['Personal',[['general','General','gear'],['profile','Profile','user'],['perms','Permissions','shield'],['notifs','Notifications','bell'],['hotkeys','Hotkeys','kbd']]],
+ ['Connections',[['accts','Accounts & connectors','plug'],['providers','AI providers','chip']]],
+ ['Meetings',[['capture','Capture & recording','rec'],['autorec','Auto-record & folders','cal'],['trans','Transcription','wave2'],['ainotes','AI notes','notes']]],
+ ['Tools',[['tasks','Tasks','checkc'],['stt','Speech to Text','mic'],['voice','Voice conversation','speak'],['assistant','AI Assistant','spark']]],
+ ['Workspace',[['teams','Teams & sharing','people'],['emails','Emails to others','mail'],['privacy','Privacy & data','lock'],['plan','Plan & usage','card']]],
+ ['Home & people',[['x4home','Home and sidebar','layout'],['x4people','People data','shield'],['x4about','About this prototype','info']]],
+ ['Help',[['help','Help & about','help']]],
+ ['Demo',[['components','Notifications & dialogs','sliders']]]];
 const tog=(k,on,dis)=>`<span class="tog ${on?'on':''} ${dis?'dis':''}" data-a="${dis?'togdis':'tog'}" data-p="${k}"><i></i></span>`;
 const sgcard=rows=>`<div class="sgcard">${rows}</div>`;
 const sgroup=(icon,t,s,rows)=>`<div class="sgroup"><div class="sghd"><span class="si">${ic(icon,16)}</span>
@@ -9411,7 +9411,7 @@ function kPane(k){
   switch(k){
   case 'general':return ['General','Startup, appearance, language and updates.',
     G('Startup','',R('Open at login','Starts quietly in the menu bar so meeting reminders work.',T('openLogin'))+R('Show in menu bar','Quick record, dictation and the next meeting at a glance.',T('menuBar'))+R('Show in Dock','',T('dock')))+
-    G('Appearance','System follows your Mac, switching at sunset if you’ve set it to Auto.',`<div class="srow thwrap">${themeCards()}</div>`)+
+    G('Appearance','System follows your Mac, switching at sunset if you’ve set it to Auto.',`<div class="srow thwrap">${themeCards()}</div>`+R('Liquid Glass','Choose how see-through the glass is.',`<span class="lgrange"><span>Clear</span><input type="range" min="0" max="100" value="${window.KeptGlass?KeptGlass.level():50}" data-lg-level aria-label="Liquid Glass, from clear to tinted"><span>Tinted</span></span>`))+
     G('Language','',R('App language','Menus and buttons. Meeting and dictation languages are set separately.',SEL('appLang',['System default','English','Deutsch','Français','Español','हिन्दी'])))+
     G('Floating bubble','',R('Show the floating bubble','The always-on-top bubble for recording, dictation and Talk to the AI.',T('bubble'))+
       R('Hide it from screen sharing','Keeps the bubble and its cards out of Zoom, Meet and Teams shares. You still see it.',T('bubbleHide'))+

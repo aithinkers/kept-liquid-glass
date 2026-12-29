@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kept in macOS 27 Liquid Glass · 2 of 3: the window
+   Desktop, window frame, edge-to-edge sidebar, uniform toolbar, floating surfaces.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── desktop and window ──────────────────────────────────────────────────── */
+html body{background:var(--wallpaper) fixed}
+@media (min-width:1180px) and (min-height:700px){html:not(.lg-full){--wi:22px;--win-r:16px}}
+html body #frame{position:fixed;inset:var(--wi);width:auto;height:auto}
+html body #app.shell{height:var(--winh);border-radius:var(--win-r);overflow:hidden;box-shadow:var(--win-shadow);position:relative}
+html body .stage{position:relative;background:var(--surf)}
+html body #layer .scrim{inset:var(--wi);border-radius:var(--win-r)}
+
+.lights{display:none}
+@media (min-width:861px){
+  .lights{position:absolute;z-index:8;left:14px;top:20px;display:flex;gap:8px}
+  .lights>*{display:block;width:12px;height:12px;padding:0;border:0;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.16)}
+  .lights>:nth-child(1){background:#ff5f57}.lights>:nth-child(2){background:#febc2e}
+  .lights>button{position:relative;background:#28c840;cursor:pointer}
+  .lights>button::after{content:"";position:absolute;inset:-6px}
+  .lights>button::before{content:"";position:absolute;inset:3px;opacity:0;background:linear-gradient(135deg,#0b5a18 42%,transparent 42% 58%,#0b5a18 58%)}
+  .lights:hover>button::before,.lights>button:focus-visible::before{opacity:1}
+  .lights>button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+}
+
+/* ── the material ────────────────────────────────────────────────────────── */
+html body #side.side,html body .tgroup,html body .bar .presetb,html body .hask2,html body .composer,html body .leg .compbox,html body .leg .compbox.dock{
+  background:var(--lg-fill);-webkit-backdrop-filter:var(--lg-filter);backdrop-filter:var(--lg-filter)}
+html body #layer .menu,html body #layer .dlg,html body #layer .drawer,html body #layer .pal,html body .leg .menu,html body .leg .modal{
+  background:var(--lg-fill-dense);border:0;box-shadow:var(--lg-rim),var(--lg-shadow-pop);--lens-blur:var(--lg-blur-dense);-webkit-backdrop-filter:blur(var(--lg-blur-dense)) saturate(180%);backdrop-filter:blur(var(--lg-blur-dense)) saturate(180%)}
+
+/* ── sidebar: edge to edge, coloured icons, semibold selection ───────────── */
+html body #side.side{background:rgb(var(--lg-rgb)/calc(.42 + .42*var(--lg-t)));-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);
+  border-right:0;box-shadow:inset -.5px 0 0 var(--line2);padding:0 10px 10px}
+@media (min-width:861px){
+  html body .sh{flex-wrap:wrap;gap:0;padding:12px 0 0;margin-bottom:10px;min-height:0}
+  html body .sh>.grow{order:1;flex:1 1 60%;height:28px}
+  html body .sh>.ib.sm{order:2}
+  html body .sh>.brand{order:3;flex:1 0 100%;margin-top:8px;padding:2px 4px}
+  html body .mini .sh>.grow{display:none}
+  html body .mini .sh{padding-top:48px}
+  html body .mini .sh>.brand{margin-top:0}
+  html body .mini .sh .ib.sm{inset:50px auto auto 8px;width:32px;height:32px;background:var(--fill-hov)}
+}
+html body .sh .bmark{width:32px;height:32px;border-radius:9px;background:linear-gradient(#3aa0ff,#0067d9);box-shadow:inset 0 .5px .5px rgba(255,255,255,.7),inset 0 0 0 .5px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.25)}
+html body .sh .bname b{font-size:13px;font-weight:600}
+html body .side .sfind{height:28px;padding:0 8px;margin-bottom:6px;gap:6px;border:0;border-radius:var(--rF);background:var(--fill);box-shadow:none;color:var(--sec);font-size:13px}
+html body .side .sfind:hover{background:var(--fill-hov)}
+html body .side .sfind .ic{width:14px;height:14px;color:var(--sec)}
+html body .side .nlabel,html body .side .chhd{padding:12px 8px 4px;font-size:11px;font-weight:600;color:var(--sec)}
+html body .side .chhd a{color:var(--sec);font-size:11px}
+html body .side .ni{height:30px;padding:0 8px;gap:8px;border-radius:8px;font-size:13px;color:var(--ink)}
+html body .side .ni:hover{background:var(--fill)}
+html body .side .ni.on,html body .side .ni.on:hover{background:var(--tint);color:var(--ink);font-weight:600}
+html body .side .ni .cnt{color:var(--sec);font-size:11px;font-weight:400}
+html body .side .ni .pip{box-shadow:none}
+html body .side .ni .ic,html body .side .ni:hover .ic,html body .side .ni.on .ic{color:var(--gi,var(--g-gray))}
+.side .ni[href="#/home"]{--gi:var(--g-blue)}.side .ni[href="#/chat"]{--gi:var(--g-purple)}.side .ni[href="#/insights"]{--gi:var(--g-orange)}
+.side .ni[href="#/library"]{--gi:var(--g-indigo)}.side .ni[href="#/teams"]{--gi:var(--g-green)}.side .ni[href="#/tools"]{--gi:var(--g-teal)}
+html body .side .rc{border-radius:8px}
+html body .side .rc>button.t{height:28px;padding:0 8px;font-size:13px;color:var(--ink2)}
+html body .side .rc:hover{background:var(--fill)}
+html body .side .rc.on{background:var(--tint)}
+html body .side .rc.on>button.t{color:var(--ink);font-weight:600}
+html body .side .sfoot{border-top:.5px solid var(--line2)}
+html body .side .acct{border-radius:10px;padding:5px 6px}
+html body .side .acct:hover,html body .side .acct[aria-expanded="true"]{background:var(--fill)}
+html body .side .acct .who span{font-size:11px;color:var(--sec)}
+html body .side .acct .who b{font-weight:600}
+@media (min-width:861px){html body #app.mini .ni,html body #app.mini .sfind{justify-content:center;padding:0}}
+@media (max-width:860px){html body #side.side{padding-top:max(12px,env(safe-area-inset-top))}html body .side .ni{height:40px}html body .side .rc>button.t{height:38px}}
+
+/* ── toolbar: one uniform band with a hard edge; controls sit on it in glass capsules ── */
+html body #bar.bar{height:52px;gap:12px;padding:0 12px 0 20px;background:none;border:0;z-index:var(--z-bar);position:relative}
+html body #bar.bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--surf) calc(48% + 44%*var(--lg-t)),transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 -.5px 0 var(--line2)}
+html body #bar.bar.wrap,html body #bar.bar:has(.lgb){min-height:52px}
+html body .bar .end{gap:8px}
+html body .tgroup{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 4px;border-radius:var(--rF);box-shadow:var(--lg-rim),var(--lg-shadow)}
+html body .tgroup .ib{width:32px;height:26px;border-radius:var(--rF);color:var(--ink2);background:none}
+html body .tgroup .ib .ic{width:17px;height:17px}
+html body .tgroup .ib:hover{background:var(--fill)}
+html body .tgroup .ib.on{background:var(--tint);color:var(--brandInk)}
+html body .tgroup .ib .badge{top:3px;right:5px;box-shadow:none}
+html body .bar .end .newb{height:34px;margin-left:0;font-size:13px}
+html body .bar .ttl .ttx,html body .bar .lgb .topbar.lgtb h1{font-size:15px;font-weight:700}
+html body .bar .crumb b{font-size:13px;font-weight:700}
+html body .bar .presetb{height:34px;padding:0 12px;border-radius:var(--rF);box-shadow:var(--lg-rim),var(--lg-shadow);font-size:13px;color:var(--ink)}
+@media (min-width:861px){
+  html body #bar.bar:not(.wrap):not(:has(.lgb)){position:absolute;inset:0 0 auto 0}
+  html body #bar.bar:not(.wrap):not(:has(.lgb))+#main{padding-top:52px;scroll-padding-top:60px}
+}
+
+/* ── home ────────────────────────────────────────────────────────────────── */
+html body .hz h1{font-size:26px;font-weight:700}
+html body .hask2{height:52px;border-radius:var(--rF);box-shadow:var(--lg-rim),var(--lg-shadow)}
+html body .hask2 input{font-size:15px}
+html body .hask2:has(input:focus-visible){box-shadow:var(--lg-rim),0 0 0 3.5px var(--ring),var(--lg-shadow)}
+html body .hask2.listening{box-shadow:inset 0 0 0 1.5px var(--brand),0 0 0 5px var(--ring),var(--lg-shadow)}
+html body .bcard .bp{font-size:15px;line-height:1.6;color:var(--sec)}
+html body .composer,html body .leg .compbox{border:0;border-radius:20px;box-shadow:var(--lg-rim),var(--lg-shadow)}
+html body .composer:has(.cta:focus-visible),html body .leg .compbox:focus-within{box-shadow:var(--lg-rim),0 0 0 3.5px var(--ring),var(--lg-shadow)}
+
+/* ── menus, sheets, search ───────────────────────────────────────────────── */
+html body #layer .menu,html body .leg .menu{border-radius:13px;padding:5px}
+html body #layer .menu .mi,html body .leg .menu a:not(.nrow):not(.ws){min-height:26px;height:auto;padding:4px 8px;border-radius:8px;font-size:13px;color:var(--ink)}
+html body #layer .menu .mi .ic,html body .leg .menu a .ic{color:var(--ink2)}
+html body #layer .menu .mh,html body .leg .menu .mh{font-size:11px;font-weight:600;color:var(--sec);padding:6px 8px 3px}
+html body #layer .menu .msep,html body .leg .menu hr{margin:4px 8px;background:var(--line2);height:.5px;border:0}
+/* the row under the pointer fills with the accent, as in every Mac menu */
+html body #layer .menu .mi:not(.bad):is(:hover,:focus-visible,.sel2),html body .leg .menu a:not(.nrow):not(.ws):not(.dg):hover{background:var(--brandFill);color:#fff;outline:0}
+html body #layer .menu .mi:not(.bad):is(:hover,:focus-visible,.sel2) :is(.ic,small,.tick,.pic),html body .leg .menu a:not(.nrow):not(.ws):not(.dg):hover :is(.ic,.k){color:#fff}
+html body #layer .menu .mi:not(.bad):is(:hover,:focus-visible,.sel2) .pic{background:rgba(255,255,255,.2)}
+html body #layer .menu .mi.bad:is(:hover,:focus-visible){background:var(--dangerFill);color:#fff}
+html body #layer .menu .mi.bad:is(:hover,:focus-visible) .ic{color:#fff}
+html body #layer .dlg,html body #layer .pal,html body .leg .modal{border-radius:22px}
+html body #layer .dlg>header{border-bottom:0;padding-bottom:8px}
+html body #layer .dlg>header h2,html body .leg .mtop h2{font-size:15px;font-weight:700}
+html body #layer .pal .ri{border-radius:9px;min-height:34px;font-size:13px}
+html body #layer .pal .ri:is(:hover,.sel2){background:var(--brandFill);color:#fff}
+html body #layer .pal .ri:is(:hover,.sel2) :is(.ic,small,span){color:#fff}
+html body #layer .pal .rh{font-size:11px;font-weight:600;color:var(--sec)}
+html body #layer .pal .q{box-shadow:inset 0 -.5px 0 var(--line2);border:0}
+html body #layer .pal .q input{font-size:17px}
+@media (min-width:641px){html body #layer .drawer{top:calc(var(--wi) + 8px);right:calc(var(--wi) + 8px);bottom:calc(var(--wi) + 8px);border-radius:20px;overflow:hidden}}
+html body .toast,html body .leg .toast{background:var(--toast);color:#fff;border:0;border-radius:var(--rF);padding:9px 16px;box-shadow:inset 0 .5px .5px rgba(255,255,255,.35),var(--lg-shadow-pop);-webkit-backdrop-filter:var(--lg-filter);backdrop-filter:var(--lg-filter)}
+html body #tip,html body .leg #lgtip{background:var(--toast);border:0;border-radius:6px;font-size:11px;padding:4px 8px}
+
+/* ── floating mic and recording pill ─────────────────────────────────────── */
+html body .leg .bcore{width:52px;height:52px;background:radial-gradient(120% 90% at 30% 0,#4db0ff,var(--brandFill) 60%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 0 0 .5px rgba(255,255,255,.35),inset 0 -8px 12px -8px rgba(0,30,90,.5),0 0 0 .5px rgba(0,40,110,.4),0 10px 26px rgba(0,50,130,.36)}
+html body .leg #bubble.idle{width:52px;height:52px}
+html body .leg .pill,html body #bubble.idle:hover .bhome{box-shadow:inset 0 .5px .5px rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.14),var(--lg-shadow-pop);-webkit-backdrop-filter:var(--lg-filter);backdrop-filter:var(--lg-filter)}

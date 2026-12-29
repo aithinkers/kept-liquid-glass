@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kept in macOS 27 Liquid Glass · 1 of 3: tokens
+   Loaded after every other stylesheet. Covers the main screens and the older ones (.leg).
+   Colours and sizes come from the Liquid Glass macOS Design System; blue and grey text run a little stronger than
+   Apple's own values so small text keeps 4.5:1.
+   --lg-t is the Appearance slider: 0 is clear, 1 is tinted. js/glass.js sets it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html{--lg-t:.5;--wi:0px;--win-r:0px;--winh:calc(100dvh - 2*var(--wi))}
+html[data-theme],html[data-theme] .leg{
+  --f-head:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro",system-ui,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,sans-serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,monospace;
+  /* macOS text styles: subheadline 11, callout 12, body 13, title 3 15, title 2 17, title 1 22, large title 26 */
+  --fs1:11px;--lh1:14px; --fs2:12px;--lh2:15px; --fs3:13px;--lh3:1.4; --fs4:13px;--lh4:1.4; --fs5:15px;--lh5:20px; --fs6:17px;--lh6:22px; --fs7:22px;--lh7:26px; --fs8:26px;--lh8:32px;
+  --r1:6px;--r2:8px;--r3:10px;--r4:12px;--r5:18px;
+  --lg-blur:calc(5px + 22px*var(--lg-t));
+  --lg-filter:blur(var(--lg-blur)) saturate(180%);
+  --lg-blur-dense:calc(18px + 14px*var(--lg-t));  /* menus and sheets hold text, so they stay well frosted even when clear */
+  --spring:linear(0,.36 12%,.86 26%,1.09 40%,1.06 52%,.99 70%,1);
+}
+html[data-theme="light"],html[data-theme="light"] .leg{
+  --o50:#f2f8ff;--o100:#e0f0ff;--o200:#c2e0ff;--o300:#85c4ff;--o400:#3da5ff;--o500:#0088ff;--o600:#0071e3;--o700:#0060c2;--o800:#00438a;
+  --surf:#fff;--sunk:#f5f5f7;--rail:#f5f5f7;--backdrop:#ececec;--scrim:rgba(0,0,0,.22);
+  --line:rgba(0,0,0,.1);--hair:rgba(0,0,0,.08);--line2:rgba(0,0,0,.17);--ctl:#8a8a8f;
+  --ink:#262626;--ink2:#38383a;--sec:#5a5a5f;--ter:#67676c;--dis:#98989d;
+  --brand:var(--o500);--brandHov:var(--o700);--brandInk:var(--o700);--brandFill:var(--o600);--brandFillHov:var(--o700);
+  --tint:rgba(0,136,255,.15);--tint2:rgba(0,136,255,.08);--ring:rgba(0,136,255,.35);--meterOff:#dcdce0;
+  --danger:#ff383c;--dangerInk:#c4161c;--dangerFill:#d0222a;--dangerFillHov:#b0161d;--dangerTint:rgba(255,56,60,.11);--dangerLine:rgba(255,56,60,.22);
+  --warn:#ff8d28;--warnInk:#8f4a00;--warnTint:rgba(255,141,40,.15);--warnLine:rgba(255,141,40,.3);
+  --ok:#34c759;--okInk:#1a6e33;--okTint:rgba(52,199,89,.15);--okLine:rgba(52,199,89,.3);
+  --info:#00c0e8;--infoInk:#00667d;--infoTint:rgba(0,192,232,.14);--infoLine:rgba(0,192,232,.3);
+  --toast:rgba(40,40,42,.86);--pill:rgba(40,40,42,.72);
+  --bg-card:#f5f5f7;--fill:rgba(0,0,0,.065);--fill-hov:rgba(0,0,0,.105);--knob:#fff;--track-off:#a9a9ae;
+  /* glyph colours for sidebar and settings icons: Apple's darker accessible set */
+  --g-blue:#0071e3;--g-purple:#9d2bb0;--g-orange:#c25100;--g-green:#248a3d;--g-indigo:#5147d6;--g-teal:#007d8a;--g-red:#d0222a;--g-gray:#6c6c71;--g-pink:#cc1f47;
+  --lg-rgb:255 255 255;--lg-fill:rgb(255 255 255/calc(.22 + .62*var(--lg-t)));--lg-fill-dense:rgb(255 255 255/calc(.76 + .18*var(--lg-t)));
+  --lg-rim:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1px .5px rgba(255,255,255,.95),inset 1px 0 .5px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.55),inset 0 -6px 10px -8px rgba(0,0,0,.14);
+  --lg-edge:0 0 0 .5px rgba(0,0,0,.17);
+  --lg-shadow:var(--lg-edge),0 1px 3px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.1);
+  --lg-shadow-pop:var(--lg-edge),0 12px 40px rgba(0,0,0,.24);
+  --win-shadow:0 0 0 .5px rgba(0,0,0,.28),0 34px 90px rgba(6,24,60,.42),0 10px 26px rgba(6,24,60,.2);
+  --e1:0 .5px 1px rgba(0,0,0,.1),0 1px 3px rgba(0,0,0,.08);
+  --wallpaper:radial-gradient(70% 80% at 0 0,#cfe4ff 0,transparent 72%),radial-gradient(60% 70% at 92% 0,#8cc6ff 0,transparent 74%),radial-gradient(60% 55% at 0 100%,#b9b4ff 0,transparent 72%),radial-gradient(46% 46% at 46% 104%,#ffb48c 0,transparent 72%),radial-gradient(60% 70% at 100% 90%,#5a78ee 0,transparent 74%),linear-gradient(165deg,#c4ddff,#8fb4f5 60%,#6f8cf0);
+}
+html[data-theme="dark"],html[data-theme="dark"] .leg{
+  --o50:#1c2733;--o100:#17324d;--o200:#154a78;--o300:#1465a8;--o400:#0071e3;--o500:#0091ff;--o600:#4db2ff;--o700:#85caff;--o800:#bfe2ff;
+  --surf:#1e1e1e;--sunk:#2a2a2c;--rail:#2a2a2c;--backdrop:#323232;--scrim:rgba(0,0,0,.42);
+  --line:rgba(255,255,255,.1);--hair:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);--ctl:#7c7c82;
+  --ink:#ebebeb;--ink2:#dcdcde;--sec:#b4b4ba;--ter:#a2a2a8;--dis:#6c6c71;
+  --brand:var(--o500);--brandHov:var(--o600);--brandInk:#5cb8ff;--brandFill:#0071e3;--brandFillHov:#0062c6;
+  --tint:rgba(0,145,255,.24);--tint2:rgba(0,145,255,.13);--ring:rgba(0,145,255,.45);--meterOff:#48484a;
+  --danger:#ff4245;--dangerOn:#fff;--dangerInk:#ff8f91;--dangerFill:#d0222a;--dangerFillHov:#b0161d;--dangerTint:rgba(255,66,69,.17);--dangerLine:rgba(255,66,69,.3);
+  --warn:#ff9230;--warnInk:#ffb673;--warnTint:rgba(255,146,48,.16);--warnLine:rgba(255,146,48,.3);
+  --ok:#30d158;--okInk:#6fe08c;--okTint:rgba(48,209,88,.15);--okLine:rgba(48,209,88,.28);
+  --info:#3cd3fe;--infoInk:#7be0ff;--infoTint:rgba(60,211,254,.14);--infoLine:rgba(60,211,254,.28);
+  --toast:rgba(66,66,69,.88);--toastInk:#fff;--pill:rgba(60,60,63,.72);
+  --bg-card:#2a2a2c;--fill:rgba(255,255,255,.1);--fill-hov:rgba(255,255,255,.16);--knob:#fff;--track-off:#5c5c61;
+  --g-blue:#3da9ff;--g-purple:#e05cf4;--g-orange:#ff9230;--g-green:#30d158;--g-indigo:#8e99ff;--g-teal:#00d2e0;--g-red:#ff6467;--g-gray:#a8a8ad;--g-pink:#ff6482;
+  --lg-rgb:38 38 41;--lg-fill:rgb(48 48 52/calc(.2 + .62*var(--lg-t)));--lg-fill-dense:rgb(38 38 41/calc(.76 + .18*var(--lg-t)));
+  --lg-rim:inset 0 0 0 .5px rgba(255,255,255,.17),inset 0 1px .5px rgba(255,255,255,.36),inset 1px 0 .5px rgba(255,255,255,.12),inset 0 -1px 1px rgba(255,255,255,.12),inset 0 -6px 10px -8px rgba(0,0,0,.5);
+  --lg-edge:0 0 0 .5px rgba(0,0,0,.7);
+  --lg-shadow:var(--lg-edge),0 1px 3px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.34);
+  --lg-shadow-pop:var(--lg-edge),0 14px 44px rgba(0,0,0,.6);
+  --win-shadow:0 0 0 .5px #000,inset 0 0 0 .5px rgba(255,255,255,.22),0 34px 90px rgba(0,0,0,.66),0 10px 26px rgba(0,0,0,.4);
+  --e1:0 .5px 1px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3);
+  --wallpaper:radial-gradient(70% 80% at 0 0,#1d3a5f 0,transparent 72%),radial-gradient(60% 70% at 92% 0,#123f74 0,transparent 74%),radial-gradient(60% 55% at 0 100%,#352c70 0,transparent 72%),radial-gradient(46% 46% at 46% 104%,#7a3f3a 0,transparent 72%),radial-gradient(60% 70% at 100% 90%,#24358c 0,transparent 74%),linear-gradient(165deg,#15263f,#141f45 60%,#101a45);
+}
+/* the reader asked for less transparency or more contrast, or the browser has no backdrop filters */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html[data-theme],html[data-theme] .leg{--lg-fill:var(--sunk);--lg-fill-dense:var(--surf);--lg-filter:none;--lg-edge:0 0 0 1px var(--ctl);--toast:#2c2c2e;--pill:#2c2c2e}
+}
+@media (prefers-contrast:more){html[data-theme],html[data-theme] .leg{--line:var(--ctl);--line2:var(--ctl);--sec:var(--ink2);--ter:var(--ink2)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme],html[data-theme] .leg{--lg-fill:var(--sunk);--lg-fill-dense:var(--surf);--toast:#2c2c2e;--pill:#2c2c2e}
+}

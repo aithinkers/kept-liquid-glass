@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kept in macOS Liquid Glass · 5 of 5: one system for size, type and depth
+   Loaded last, so these decisions hold on every screen.
+
+   Size    28px  every button, filter, pop-up, field and tab bar
+           32px  the window toolbar and the actions inside an ask bar
+   Type    26 page title · 22 figures · 17 section · 15 card title · 13 text and controls · 12 detail · 11 label
+           700 for 17px and up, 600 for headings and emphasis, 500 for controls, 400 for text
+   Depth   one hairline, one top highlight, one short shadow
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme],html[data-theme] .leg{--h:28px;--h-bar:32px;--fs-ctl:13px}
+html[data-theme="light"],html[data-theme="light"] .leg{
+  --ctl-fill:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62));--ctl-fill-hov:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85));
+  --ctl-lift:inset 0 .5px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(30,40,100,.13),0 1px 2px rgba(30,40,100,.08);
+  --sel-fill:rgba(255,255,255,.34);--sel-lift:inset 0 .5px 0 rgba(255,255,255,.7),0 0 0 .5px rgba(30,40,100,.08);
+  --seg-on:rgba(255,255,255,.88);
+  --pane-lift:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(30,40,100,.1),0 4px 14px -4px rgba(30,40,100,.13);
+  --lg-rim:inset 0 1px .5px rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.6);
+  --lg-shadow:0 0 0 .5px rgba(30,40,100,.16),0 2px 8px -1px rgba(30,40,100,.14);
+  --well-in:inset 0 0 0 .5px rgba(30,40,100,.07)}
+html[data-theme="dark"],html[data-theme="dark"] .leg{
+  --ctl-fill:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15));--ctl-fill-hov:linear-gradient(rgba(255,255,255,.23),rgba(255,255,255,.23));
+  --ctl-lift:inset 0 .5px 0 rgba(255,255,255,.26),0 0 0 .5px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.18);
+  --sel-fill:rgba(255,255,255,.17);--sel-lift:inset 0 .5px 0 rgba(255,255,255,.2);
+  --seg-on:rgba(255,255,255,.26);
+  --pane-lift:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1),0 0 0 .5px rgba(0,0,0,.35),0 4px 14px -4px rgba(0,0,0,.3);
+  --lg-rim:inset 0 1px .5px rgba(255,255,255,.34),inset 0 0 0 .5px rgba(255,255,255,.18);
+  --lg-shadow:0 0 0 .5px rgba(0,0,0,.4),0 2px 8px -1px rgba(0,0,0,.3);
+  --well-in:inset 0 0 0 .5px rgba(255,255,255,.07)}
+
+/* ── size: buttons, filters, pop-ups ─────────────────────────────────────── */
+html body #frame :is(.btn,.chip,.pbtn,.src,.vbtn,.hcue,.presetb):not(.wide),html body #layer :is(.btn,.chip:not(.wide),.pbtn),
+html body .stage #lgapp :is(.btn,.chip,.fchip,.fchipx.fbtn,.chiprow2 .fchipx,.addp,.stc,.mi.people,.mi.priv,.lchip,.hsel,.fbseg span,.lsug>span),html body .stage .leg.lgpa .btn{
+  height:var(--h)!important;min-height:0;padding:0 12px;border-radius:var(--rF);font-size:var(--fs-ctl);font-weight:500;line-height:1;gap:6px;white-space:nowrap}
+html body #frame .src{padding:0 11px 0 5px}
+html body .stage #lgapp .mi.people{padding-left:5px}
+html body #frame .btn .ic,html body #layer .btn .ic,html body #frame :is(.pbtn,.fchip,.fchipx,.addp,.presetb,.vbtn,.chip) .ic{width:15px;height:15px}
+html body .stage #lgapp .btn.ico{width:var(--h);padding:0}
+html body .stage .ib,html body .stage #lgapp .tbtn{width:var(--h);height:var(--h);border-radius:var(--rF)}
+html body #frame :is(.sel,.ksel,.fbsel) select{height:var(--h)!important;min-height:0;border-radius:var(--rF);font-size:var(--fs-ctl);font-weight:500;padding-top:0;padding-bottom:0}
+html body #frame :is(.srch,.tsrch,.tsearch,.field.big),html body .side .sfind{height:var(--h);min-height:0;border-radius:var(--rF);font-size:var(--fs-ctl)}
+html body #frame :is(.srch,.tsrch,.tsearch,.field) input{font-size:var(--fs-ctl)}
+html body #lgapp input.fbin{height:var(--h);font-size:var(--fs-ctl)}
+html body #frame :is(.seg,.viewseg),html body .stage .leg .seg{height:var(--h);padding:2px;box-sizing:border-box}
+html body #frame :is(.seg,.viewseg)>*{height:24px;min-height:0;font-size:var(--fs-ctl);font-weight:500}
+/* toolbar and ask bars */
+html body #bar.bar :is(.btn,.presetb,.seg,.tsearch,.viewseg):not(.lgph *){height:var(--h-bar)!important}
+html body #bar.bar :is(.seg,.viewseg):not(.lgph *)>*{height:28px}
+html body #bar .tgroup{height:var(--h-bar);padding:0 2px;gap:0}
+html body #bar .tgroup .ib{width:32px;height:28px}
+html body #frame :is(.hask2,.composer) :is(.vbtn,.ib){height:var(--h-bar)!important}
+html body #frame :is(.hask2,.composer) .ib{width:var(--h-bar)}
+html body #frame .composer .pbtn{height:var(--h-bar)!important}
+html body .hask2{height:48px}
+html body .stage #lgapp .sendb{width:var(--h-bar);height:var(--h-bar)}
+@media (max-width:860px){html body .btn:not(.sm){min-height:0}}
+
+/* ── type ────────────────────────────────────────────────────────────────── */
+html body #frame :is(.hz h1,.ph h1,.phead h1,.hello h1),html body .stage #lgapp :is(.main h1:not(.ttx),.tbl .h,.sph h1){font-size:26px;line-height:32px;font-weight:700;letter-spacing:0}
+html body #frame :is(.bar .ttl .ttx,.bar h1),html body #layer :is(.dlg>header h2){font-size:15px;font-weight:700}
+html body #frame .bar .crumb b{font-size:13px;font-weight:600}
+html body .stage #lgapp :is(.dhd h2,.nfd-h h2,.hhead h2){font-size:17px;line-height:22px;font-weight:700}
+html body #frame :is(.inscard,.toolc,.tcard) h2{font-size:15px;line-height:20px;font-weight:600}
+html body #frame .bcard .bp,html body #frame .hello p{font-size:15px;line-height:1.55}
+html body #frame .hello .fine{font-size:12px}
+html body #frame .hask2 input,html body #frame .cta{font-size:15px}
+
+/* ── depth: the same light touch on everything ───────────────────────────── */
+html body .btn.p,html body .leg .btn.p,html body .vbtn{background:var(--brandFill);font-weight:500;text-shadow:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),0 0 0 .5px rgba(0,80,170,.22),0 1px 2px rgba(0,60,130,.2)}
+html body .btn.p:hover,html body .leg .btn.p:hover,html body .vbtn:hover{background:var(--brandFillHov)}
+html body .btn.p.bad,html body .leg .btn.d{background:var(--dangerFill)}
+html[data-theme] body .side :is(.ni.on,.ni.on:hover,.rc.on),html[data-theme] body .leg .views a.on{background:var(--sel-fill);box-shadow:var(--sel-lift)}
+html[data-theme] body #frame :is(.seg,.viewseg) :is([aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],.on),html[data-theme] body .stage .leg .seg>span.on{background:var(--seg-on);box-shadow:0 0 0 .5px rgba(0,0,30,.07),0 1px 2px rgba(0,0,30,.12);font-weight:500}
+html[data-theme] body .ptabs .ind,html[data-theme] body .leg :is(.tabs,.fbtabs) a::after{background:var(--seg-on);box-shadow:0 0 0 .5px rgba(0,0,30,.07),0 1px 2px rgba(0,0,30,.1)}
+html body #frame .ptabs a,html body .stage #lgapp :is(.tabs,.fbtabs) a{font-size:13px;font-weight:500}
+html body .stage .leg :is(.fchip.on,.fbseg span.on){background:var(--tint);box-shadow:inset 0 0 0 1px var(--brand)}
+html body :is(.tl,.tt,.ki,.sg .sgi,.lbi,.list .si),html body .stage #lgapp :is(.lbi,.h2t:not(.live),.ft2 .ti,.nt,.gl){
+  background:linear-gradient(color-mix(in srgb,var(--tc,#5a6178) 88%,#fff),color-mix(in srgb,var(--tc,#5a6178) 95%,#000));text-shadow:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,30,.1),0 1px 2px rgba(0,0,30,.14)}
+html body .av,html body .leg .faces i:not(.more){box-shadow:inset 0 .5px 0 rgba(255,255,255,.4);text-shadow:none}
+html body .leg .bcore{width:44px;height:44px;background:var(--brandFill);box-shadow:inset 0 1px .5px rgba(255,255,255,.55),0 0 0 .5px rgba(0,80,170,.25),0 4px 12px -2px rgba(0,60,140,.3)}
+
+/* ── switch: one drawing everywhere, whatever row it sits in ─────────────── */
+html body :is(#frame,#layer) .tog,html body .leg .tog,html body .leg .tog.sm{box-sizing:border-box;width:38px;height:22px;flex:none;transform:none;overflow:visible;border:0;border-radius:11px;background:var(--track-off);box-shadow:none;transition:background .2s}
+html body :is(#frame,#layer) .tog i,html body .leg .tog i{position:absolute;top:2px;left:2px;width:22px;height:18px;border-radius:9px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.2);transform:none;transition:transform .22s ease-out}
+html body :is(#frame,#layer) :is(.tog[aria-checked="true"],[aria-checked="true"]>.tog),html body .leg .tog.on{background:var(--brandFill);box-shadow:none}
+html body :is(#frame,#layer) :is(.tog[aria-checked="true"],[aria-checked="true"]>.tog) i,html body .leg .tog.on i{left:2px;transform:translateX(12px)}
+
+/* ── menus and pop-ups ───────────────────────────────────────────────────── */
+html body #layer .menu,html body .leg .menu{border-radius:12px;padding:5px}
+html body #layer .menu .mi,html body .leg .menu a:not(.nrow):not(.ws){min-height:28px;padding:5px 8px;gap:8px;border-radius:7px;font-size:13px;font-weight:400;line-height:17px;align-items:center}
+html body #layer .menu .mi small{font-size:11px;line-height:14px;margin-top:1px;color:var(--sec)}
+html body #layer .menu .mi>.ic,html body .leg .menu a>.ic{width:16px;height:16px;flex:none}
+html body #layer .menu .mi>.tl{width:24px;height:24px;font-size:12px;border-radius:6px}
+/* a row with a switch keeps its colours, so the switch never vanishes into the highlight */
+html body #layer .menu .mi[role="menuitemcheckbox"]:not(.bad):is(:hover,:focus-visible,.sel2){background:var(--fill-hov);color:var(--ink)}
+html body #layer .menu .mi[role="menuitemcheckbox"]:not(.bad):is(:hover,:focus-visible,.sel2) small{color:var(--sec)}
+html body #layer .menu .mi[role="menuitemcheckbox"]:not(.bad):is(:hover,:focus-visible,.sel2)>.ic{color:var(--ink2)}
+
+/* ── icons: outline in text and controls, solid on coloured tiles ────────── */
+.ic .gl-f{display:none}
+:is(.tl,.tt,.ki,.sgi,.lbi,.si,.h2t,.ti,.nt,.gl,.bcore,.sendb) .ic.has-f .gl-f,.leg .views a[data-a="spane"]>.ic.has-f .gl-f{display:inline}
+:is(.tl,.tt,.ki,.sgi,.lbi,.si,.h2t,.ti,.nt,.gl,.bcore,.sendb) .ic.has-f .gl-o,.leg .views a[data-a="spane"]>.ic.has-f .gl-o{display:none}
+html body .side .ni .ic{width:17px;height:17px}
+@media (prefers-contrast:more){html body :is(.btn,.chip,.seg,.pbtn,.sel select),html body .leg :is(.btn,.chip,.fchip,.seg){box-shadow:inset 0 0 0 1px var(--ctl)!important}}
+
+/* long menus scroll inside the window instead of running off it */
+html body #layer .menu{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html body .stage #lgapp .chips:has(>.fchip){gap:4px}
+html body .stage #lgapp .chips>.fchip{padding:0 9px;gap:4px}
+html body #frame #lgapp .thm .btn{height:9px!important;padding:0}

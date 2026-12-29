@@ -101,7 +101,10 @@ milestone:'<path d="M3.4 14V2.4"/><path d="M3.4 3h8.2l-1.9 2.8 1.9 2.8H3.4"/>'
    The optional third argument is a rendered stroke in px, for glyphs that need
    emphasis (a check inside a checkbox, a glyph sitting on a brand fill). */
 const strokePx=s=>1.7*Math.sqrt(s/16);
-const ic=(n,s=16,px)=>{const w=Math.round((px==null?strokePx(s):px)*16/s*1000)/1000;
+/* System-style glyphs from glyphs.js win; the drawings above stay as the fallback for any name without one. */
+const glyph=n=>`<g transform="scale(.2857)" fill="currentColor" stroke="currentColor" stroke-width="1"><path class="gl-o" d="${GLYPH[n]}"/>${GLYPH_FILL[n]?`<path class="gl-f" d="${GLYPH_FILL[n]}"/>`:''}</g>`;
+const ic=(n,s=16,px)=>{if(GLYPH[n])return `<svg class="ic${GLYPH_FILL[n]?' has-f':''}" width="${s}" height="${s}" viewBox="0 0 16 16" fill="none">${glyph(n)}</svg>`;
+  const w=Math.round((px==null?strokePx(s):px)*16/s*1000)/1000;
   return `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 

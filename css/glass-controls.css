@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kept in macOS 27 Liquid Glass · 3 of 3: controls and content
+   Content is never glass: cards, rows and tables sit on solid grounds.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── buttons: capsules; grey bezel by default, blue for the one main action ── */
+html body .btn,html body .leg .btn{height:28px;padding:0 12px;border:0;border-radius:var(--rF);background:var(--fill);color:var(--ink);font-size:13px;font-weight:500;box-shadow:none;transition:background .13s,transform .45s var(--spring)}
+html body .btn:hover,html body .leg .btn:hover{background:var(--fill-hov);color:var(--ink);filter:none}
+html body .btn:active,html body .leg .btn:active,html body .ib:active,html body .vbtn:active{transform:scale(.955);transition-duration:.13s,.08s}
+html body .btn.sm,html body .leg .btn.sm{height:24px;padding:0 10px;font-size:12px}
+html body .btn.lg,html body .leg .btn.lg{height:34px;padding:0 16px}
+html body .leg .btn.ico{padding:0;width:28px}html body .leg .btn.sm.ico{width:24px}
+html body :is(.btn.q,.btn.g,.btn.t){background:transparent}
+html body :is(.btn.q,.btn.g):hover{background:var(--fill)}
+html body .btn.t{color:var(--brandInk)}
+html body .btn.p,html body .leg .btn.p,html body .vbtn{background:linear-gradient(color-mix(in srgb,var(--brandFill) 88%,#fff),var(--brandFill) 55%);color:#fff;box-shadow:inset 0 .5px .5px rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.14),0 .5px 2px rgba(0,60,140,.4)}
+html body .btn.p:hover,html body .leg .btn.p:hover,html body .vbtn:hover{background:var(--brandFillHov);color:#fff;opacity:1}
+html body :is(.btn.bad,.btn.dgb){color:var(--dangerInk)}
+html body :is(.btn.p.bad,.btn.d),html body .leg .btn.d{background:var(--dangerFill);color:#fff}
+html body .btn.p.bad:hover,html body .leg .btn.d:hover{background:var(--dangerFillHov);color:#fff}
+html body .btn:disabled,html body .btn[aria-disabled="true"],html body .leg .btn.dis{background:var(--fill);color:var(--ter);box-shadow:none;opacity:.7}
+html body .leg .btn.tf.on{background:var(--tint);color:var(--brandInk)}
+html body .vbtn{height:32px;border-radius:var(--rF);font-size:13px}
+html body .hask2 .vbtn{height:36px}
+html body .hask2{padding-right:8px}
+html body .ib{border-radius:var(--rF)}
+html body .ib:hover{background:var(--fill)}
+html body .dlg footer .btn{height:32px;font-size:13px}
+html body .dlg footer :is(.btn.g,.btn.q){background:var(--fill);color:var(--ink)}
+html body .chip,html body .leg .chip{min-height:28px;border:0;border-radius:var(--rF);background:var(--fill);color:var(--ink2)}
+html body .chip:hover,html body .leg .chip:hover{background:var(--fill-hov);color:var(--ink)}
+html body .chip.wide{border-radius:var(--r3)}
+html body .leg .chip.off{box-shadow:inset 0 0 0 1px var(--line2);background:transparent}
+
+/* pop-up buttons, filters and small chips from the older screens */
+html body .pbtn,html body .leg .btn.s,html body .leg .btn.s.fill,html body .leg :is(.fchip,.fchipx,.addp,.stc),html body .leg .metarow.chiprow2 .mi,html body .leg .ksel select{border:0;border-radius:var(--rF);background:var(--fill);box-shadow:none;color:var(--ink);font-weight:500}
+html body .pbtn,html body .leg :is(.fchip,.fchipx,.addp,.stc),html body .leg .metarow.chiprow2 .mi,html body .leg .ksel select{height:28px;min-height:0;font-size:12px}
+html body .pbtn{font-size:13px;padding:0 12px}
+html body .leg .ksel select{font-size:13px;padding-left:12px}
+html body .pbtn:hover,html body .leg .btn.s:hover,html body .leg :is(.fchip,.fchipx,.addp,.stc):hover,html body .leg .metarow.chiprow2 .mi:hover,html body .leg .ksel select:hover{background:var(--fill-hov);color:var(--ink)}
+html body .leg .fchip.on,html body .leg .btn.s.tf.on{background:var(--tint);color:var(--brandInk)}
+html body .leg .tbtn{border-radius:var(--rF)}
+html body .leg .fbseg span:not(.on){background:var(--fill)}
+html body .src{border:0;border-radius:var(--rF);box-shadow:var(--e1)}
+html body .leg .chk{white-space:nowrap}
+
+/* ── segmented controls and tabs share one look: a capsule track, a raised capsule for the choice ── */
+html body .seg,html body .leg .seg,html body .themeseg{padding:2px;gap:0;border:0;border-radius:var(--rF);background:var(--fill)}
+html body :is(.seg,.themeseg) :is(button,a){height:24px;min-height:0;padding:0 12px;border:0;border-radius:var(--rF);font-size:12px;font-weight:500;color:var(--ink2)}
+html body .seg :is([aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],.on){background:var(--surf);color:var(--ink);box-shadow:var(--e1);font-weight:600}
+html[data-theme="dark"] body .seg :is([aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],.on){background:#636367;color:#fff}
+html body .seg em,html body .seg :is(button,a):is(.on,[aria-selected="true"]) em{color:inherit}
+html body .ptabs{isolation:isolate;padding-left:10px;padding-right:12px}
+html body .leg .seg>span{height:24px;border-radius:var(--rF);padding:0 12px;font-size:12px;color:var(--ink2)}
+html body .leg .seg>span.on{color:var(--ink)}
+html[data-theme="dark"] body .leg .seg>span.on{color:#fff}
+html body .ptabs a:is(.on,[aria-selected="true"],[aria-current]) :is(.cnt,em){background:transparent}
+html body .ptabs .ind{box-sizing:content-box;padding:0 10px;margin-left:-10px;bottom:auto;top:50%;height:28px;margin-top:-14px;border-radius:var(--rF);background:var(--tint);z-index:-1}
+html body .leg :is(.tabs,.fbtabs){isolation:isolate;border-bottom-color:transparent;gap:26px;padding-left:12px;padding-top:4px}
+html body .leg :is(.tabs,.fbtabs) a{padding:6px 0;font-size:13px}
+html body .leg :is(.tabs,.fbtabs) a::after{left:-12px;right:-12px;top:0;bottom:0;height:auto;border-radius:var(--rF);background:var(--tint);z-index:-1}
+html body .leg :is(.tabs,.fbtabs) a.on{color:var(--brandInk)}
+
+/* ── switches: a wide oval thumb in a capsule ────────────────────────────── */
+html body .tog,html body .leg .tog{width:40px;height:20px;border-radius:var(--rF);background:var(--track-off);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1)}
+html body .tog i,html body .leg .tog i{top:2px;left:2px;width:23px;height:16px;border-radius:var(--rF);background:var(--knob);box-shadow:0 .5px 2px rgba(0,0,0,.28);transition:transform .32s var(--spring)}
+html body .tog[aria-checked="true"],html body .leg .tog.on{background:var(--brandFill)}
+html body .tog[aria-checked="true"] i,html body .leg .tog.on i{left:2px;transform:translateX(13px)}
+
+/* ── fields ──────────────────────────────────────────────────────────────── */
+html body :is(.field,.input),html body .leg .inp,html body .sel select,html body .leg .sel{min-height:28px;border:0;border-radius:7px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line2),inset 0 .5px 1px rgba(0,0,0,.06);font-size:13px}
+html[data-theme="dark"] body :is(.field,.input),html[data-theme="dark"] body .leg .inp{background:rgba(255,255,255,.07)}
+html body .field,html body .leg .inp{height:30px}
+html body .leg .inp:has(textarea){height:auto}
+html body .input:not(.ta){height:30px}
+html body .sel select,html body .leg .sel{height:28px;border-radius:var(--rF);background:var(--fill);box-shadow:none;color:var(--ink)}
+html body .sel select:hover,html body .leg .sel:hover{background:var(--fill-hov)}
+html body .sel>.ic{top:7px;right:9px}
+html body .leg .srch,html body .leg .tsrch{border:0;height:28px;border-radius:var(--rF);background:var(--fill);box-shadow:none}
+html body .field.big{height:36px;border-radius:var(--rF);background:var(--fill);box-shadow:none}
+html body :is(.field:has(input:focus-visible),.input:focus),html body .leg .inp:focus-within,html body .sel select:focus-visible{box-shadow:inset 0 0 0 1px var(--brand),0 0 0 3px var(--ring)}
+html body .leg .cbx,html body button.chk{width:16px;height:16px;border:0;border-radius:5px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--ctl)}
+html[data-theme="dark"] body :is(.leg .cbx,button.chk):not(.on){background:rgba(255,255,255,.08)}
+html body .leg .cbx.on,html body button.chk.on{background:var(--brandFill);box-shadow:inset 0 .5px .5px rgba(255,255,255,.4);color:#fff}
+html body .leg .fbin,html body .leg .fbsel select,html body .leg .inp,html body .leg .input{border:0;border-radius:8px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line2),inset 0 .5px 1px rgba(0,0,0,.06)}
+html[data-theme="dark"] body .leg :is(.fbin,.inp,.input){background:rgba(255,255,255,.07)}
+html body .leg .fbsel select{background:var(--fill);box-shadow:none}
+html body .leg .fbin:focus,html body .leg .fbsel select:focus{box-shadow:inset 0 0 0 1px var(--brand),0 0 0 3px var(--ring)}
+html body .kbd,html body kbd{font-family:var(--f-body);font-size:11px}
+
+/* ── content: solid cards ────────────────────────────────────────────────── */
+html body #main .card:not(.flat),html body #main .w{background:var(--bg-card);border:0;border-radius:var(--r4);box-shadow:inset 0 0 0 .5px var(--line)}
+html body #main .w.editing{box-shadow:inset 0 0 0 1px var(--brand)}
+html body .kcol{border-radius:var(--r4)}
+html body .leg .tcard{border:0;border-radius:9px;box-shadow:var(--e1)}
+html[data-theme="dark"] body .leg .tcard{background:#38383b}
+html body .leg .tcard.on{box-shadow:0 0 0 2px var(--brand)}
+html body .tag,html body .leg .tag{border-radius:var(--rF);padding:1px 8px;font-size:11px}
+html body :is(.ph h1,.phead h1){font-weight:700}
+html body .tbl th{font-size:11px;font-weight:600;color:var(--sec)}
+html body .srow .t,html body .leg .srow .t{font-weight:400;font-size:13px;color:var(--ink)}
+html body .srow .s,html body .leg .srow .s{font-size:11px;line-height:14px;color:var(--sec)}
+
+/* ── settings, laid out like System Settings ─────────────────────────────── */
+html body .leg .sghd{border:0;padding:0 2px 8px}
+html body .leg .sghd b{font-size:13px;font-weight:700;color:var(--ink)}
+html body .leg .sghd>span>span{font-size:11px;color:var(--sec)}
+html body .leg .sgcard{background:var(--bg-card);border:0;border-radius:var(--r4);box-shadow:inset 0 0 0 .5px var(--line)}
+html body .leg .sgcard .srow{padding-top:10px;padding-bottom:10px;min-height:40px}
+html body .leg .views a{min-height:30px;padding:4px 8px;border-radius:8px;gap:8px;font-size:13px;color:var(--ink)}
+html body .leg .views a:hover{background:var(--fill)}
+html body .leg .views a.on{background:var(--tint);color:var(--ink);font-weight:600}
+html body .leg .views a[data-a="spane"]>.ic{width:20px;height:20px;padding:3px;box-sizing:border-box;border-radius:5.5px;color:#fff;background:linear-gradient(color-mix(in srgb,var(--sq,#8e8e93) 84%,#fff),var(--sq,#8e8e93));box-shadow:inset 0 .5px .5px rgba(255,255,255,.5),0 .5px 1px rgba(0,0,0,.2)}
+.leg .views a:is([data-p="general"],[data-p="hotkeys"],[data-p="help"],[data-p="x4about"],[data-p="components"]){--sq:#77777c}
+.leg .views a:is([data-p="profile"],[data-p="accts"],[data-p="emails"],[data-p="x4home"]){--sq:#0a7aea}
+.leg .views a:is([data-p="perms"],[data-p="privacy"],[data-p="x4people"]){--sq:#2a62d8}
+.leg .views a:is([data-p="notifs"],[data-p="capture"],[data-p="stt"]){--sq:#e0302f}
+.leg .views a:is([data-p="providers"],[data-p="assistant"],[data-p="ainotes"]){--sq:#8a3fd1}
+.leg .views a:is([data-p="autorec"],[data-p="tasks"]){--sq:#d96a00}
+.leg .views a:is([data-p="voice"],[data-p="teams"],[data-p="plan"]){--sq:#1f9242}
+.leg .views a:is([data-p="trans"]){--sq:#00808f}
+html body .leg .thc{background:none;border:0;padding:6px;box-shadow:none;align-items:center}
+html body .leg .thc .thm{width:100%;border-radius:9px;border:0;box-shadow:0 0 0 .5px var(--line2)}
+html body .leg .thc.on{box-shadow:none}
+html body .leg .thc.on .thm{box-shadow:0 0 0 3px var(--brand)}
+html body .leg .thm.lt{background:linear-gradient(135deg,#ffd9b0,#7fb2f5)}html body .leg .thm.dk{background:linear-gradient(135deg,#4d2f5c,#16307a)}html body .leg .thm.sys{background:linear-gradient(115deg,#a9c4f0 50%,#1c2a5c 50%)}
+html body .leg .thm:is(.lt,.dk,.sys) .btn{background:#0088ff;border-radius:9px}
+html body .leg .thm.lt .r{background:rgba(255,255,255,.72)}html body .leg .thm.dk .r{background:rgba(30,30,34,.7)}
+.lgrange{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:var(--sec)}
+input[data-lg-level]{appearance:none;-webkit-appearance:none;width:190px;height:20px;margin:0;background:none;cursor:pointer}
+input[data-lg-level]::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(var(--brandFill),var(--brandFill)) 0/calc(var(--lg-t)*100%) 100% no-repeat var(--fill-hov)}
+input[data-lg-level]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:17px;margin-top:-6px;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.26);transition:transform .4s var(--spring)}
+input[data-lg-level]:active::-webkit-slider-thumb{transform:scale(1.18);background:rgba(255,255,255,.75)}
+input[data-lg-level]::-moz-range-track{height:5px;border-radius:9px;background:var(--fill-hov)}
+input[data-lg-level]::-moz-range-progress{height:5px;border-radius:9px;background:var(--brandFill)}
+input[data-lg-level]::-moz-range-thumb{width:26px;height:17px;border:0;border-radius:99px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[data-lg-level]:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:9px}
+@media (prefers-contrast:more){html body :is(.btn,.chip,.seg,.sel select),html body .leg :is(.btn,.chip,.seg,.sel){box-shadow:inset 0 0 0 1px var(--ctl)}}
+@media (max-width:860px){html body .btn:not(.sm){min-height:34px}}
+html body .leg .sendb{border-radius:50%}
+html body #main .leg .r2:is(.ov,.card),html body #main .leg .ov{border-radius:var(--r4)}
+html body .leg :is(.fchipx.fbtn,.fchipx.mi,.mi.people){border:0;border-radius:var(--rF);background:var(--fill)}
+html body #main .leg .ttool .l .fbtn,html body #main .leg .chiprow2 .fchipx,html body #main .leg .chiprow2 .mi.people{border:0!important;border-radius:var(--rF)!important;background:var(--fill);height:28px}
+html body .leg .live .lcomp .sendb{border-radius:50%}
+html body .leg .lchip{border-radius:var(--rF);height:28px;background:var(--fill)}
+html body .leg .lchip.on{background:var(--tint)}
+html body #main .leg .comp.stick{max-width:828px;margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+html body #main .leg :is(.engpill,.hsel){border:0;border-radius:var(--rF);background:var(--fill)}

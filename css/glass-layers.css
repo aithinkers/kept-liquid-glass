@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Kept in macOS 27 Liquid Glass · 4 of 4: depth
+   Four layers, back to front, each one letting the colour behind it through:
+     0 wallpaper   vivid bands of orange, aqua and indigo
+     1 window      a thin sheet over the wallpaper (--sheet)
+     2 panes       cards, columns, groups (--pane, --pane-lift)
+     3 controls    raised capsules and tiles (--ctl-fill, --ctl-lift)
+   The wallpaper is already smooth, so panes only need a translucent fill. Real backdrop blur is kept for things that
+   float over moving content: toolbar, menus, ask bars, sticky heads.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-theme="light"],html[data-theme="light"] .leg{
+  --wallpaper:linear-gradient(112deg,#ff8f2e 0,#ffa04a 17%,#ffbd85 25%,#6fd6dd 37%,#3cc4d6 54%,#5cb3ee 64%,#7a78f5 77%,#5b4df0 100%);
+  --sheet:rgb(255 255 255/calc(.5 + .2*var(--lg-t)));--side:rgb(255 255 255/calc(.36 + .2*var(--lg-t)));
+  --pane:linear-gradient(160deg,rgba(255,255,255,.66),rgba(255,255,255,.44));
+  --pane-lift:inset 0 1px .5px #fff,inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -10px 18px -14px rgba(30,40,110,.16),0 0 0 .5px rgba(30,40,100,.13),0 2px 5px rgba(30,40,100,.07),0 12px 28px -8px rgba(30,40,100,.2);
+  --ctl-fill:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.5));--ctl-fill-hov:linear-gradient(#fff,rgba(255,255,255,.74));
+  --ctl-lift:inset 0 1px .5px #fff,inset 0 0 0 .75px rgba(255,255,255,.85),inset 0 -5px 7px -6px rgba(30,40,110,.22),0 0 0 .5px rgba(30,40,100,.2),0 1px 2px rgba(30,40,100,.12),0 5px 12px -3px rgba(30,40,100,.2);
+  --sel-lift:inset 0 1px .5px rgba(255,255,255,.95),inset 0 0 0 .75px rgba(255,255,255,.5),inset 0 -5px 7px -6px rgba(30,40,110,.2),0 0 0 .5px rgba(30,40,100,.16),0 3px 9px -2px rgba(30,40,100,.18);
+  --brand:#08f;--brandFill:#08f;--brandFillHov:#007ae6;--ring:rgba(0,136,255,.4);
+  --well:rgba(40,45,100,.1);--well-in:inset 0 1px 2px rgba(30,40,100,.16),inset 0 -.5px 0 rgba(255,255,255,.7);
+  --sunk:rgba(255,255,255,.5);--rail:rgba(255,255,255,.4);--bg-card:rgba(255,255,255,.55);--hover:rgba(255,255,255,.5);
+  --line:rgba(30,35,80,.13);--hair:rgba(30,35,80,.11);--line2:rgba(30,35,80,.2);
+  --ink:#17171c;--ink2:#26262d;--sec:#3c3c46;--ter:#454550;
+  --brandInk:#003f94;--dangerInk:#9c0b14;--warnInk:#6e3600;--okInk:#0b5423;--infoInk:#004c5e;
+  --dangerTint:rgba(255,212,212,.84);--warnTint:rgba(255,229,200,.86);--okTint:rgba(202,245,213,.84);--infoTint:rgba(200,241,252,.84);--tint:rgba(206,228,255,.84);--tint2:rgba(214,232,255,.6);
+  --g-blue:#08f;--g-purple:#b32ad0;--g-orange:#d45500;--g-green:#1b8a36;--g-indigo:#5145e6;--g-teal:#007f8f;--g-red:#e02a30;--g-pink:#d81b56;--g-gray:#55555e;
+  --lg-fill:linear-gradient(rgb(255 255 255/calc(.42 + .4*var(--lg-t))),rgb(255 255 255/calc(.2 + .4*var(--lg-t))));
+  --lg-fill-dense:rgb(255 255 255/calc(.62 + .24*var(--lg-t)));
+  --lg-rim:inset 0 1.5px .5px rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.8),inset 0 -9px 14px -11px rgba(30,40,110,.3);
+  --lg-edge:0 0 0 .5px rgba(30,40,100,.24);
+  --lg-shadow:var(--lg-edge),0 2px 5px rgba(30,40,100,.12),0 12px 26px -4px rgba(30,40,100,.26);
+  --lg-shadow-pop:var(--lg-edge),0 4px 12px rgba(20,25,80,.14),0 28px 64px -8px rgba(20,25,80,.42);
+}
+html[data-theme="dark"],html[data-theme="dark"] .leg{
+  --wallpaper:linear-gradient(112deg,#d4600c 0,#b4500f 15%,#7a4a3a 25%,#0f7f8e 38%,#0b6f86 54%,#2559a8 66%,#4a3ad0 80%,#3a24c4 100%);
+  --sheet:rgb(14 14 21/calc(.62 + .1*var(--lg-t)));--side:rgb(17 17 24/calc(.36 + .2*var(--lg-t)));
+  --pane:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.065));
+  --pane-lift:inset 0 1px .5px rgba(255,255,255,.4),inset 0 0 0 .75px rgba(255,255,255,.14),inset 0 -10px 18px -14px rgba(0,0,0,.5),0 0 0 .5px rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.2),0 14px 30px -8px rgba(0,0,0,.45);
+  --ctl-fill:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.12));--ctl-fill-hov:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.2));
+  --ctl-lift:inset 0 1px .5px rgba(255,255,255,.55),inset 0 0 0 .75px rgba(255,255,255,.2),inset 0 -5px 7px -6px rgba(0,0,0,.4),0 0 0 .5px rgba(0,0,0,.45),0 5px 12px -3px rgba(0,0,0,.42);
+  --sel-lift:var(--ctl-lift);
+  --brand:#0091ff;--brandFill:#0091ff;--brandFillHov:#0082e6;--ring:rgba(0,145,255,.5);
+  --well:rgba(0,0,0,.26);--well-in:inset 0 1px 2px rgba(0,0,0,.4),inset 0 -.5px 0 rgba(255,255,255,.14);
+  --sunk:rgba(255,255,255,.1);--rail:rgba(255,255,255,.08);--bg-card:rgba(255,255,255,.09);--hover:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.14);--hair:rgba(255,255,255,.12);--line2:rgba(255,255,255,.24);
+  --ink:#fff;--ink2:#f0f0f4;--sec:#dadae2;--ter:#cfcfd8;
+  --brandInk:#a9d8ff;--dangerInk:#ffcccd;--warnInk:#ffcf9f;--okInk:#a3f0b8;--infoInk:#b0ecff;
+  --dangerTint:rgba(255,66,69,.28);--warnTint:rgba(255,146,48,.26);--okTint:rgba(48,209,88,.24);--infoTint:rgba(60,211,254,.22);--tint:rgba(70,165,255,.36);--tint2:rgba(70,165,255,.2);
+  --g-blue:#3daaff;--g-purple:#f08cff;--g-orange:#ffa850;--g-green:#4fe678;--g-indigo:#b0b6ff;--g-teal:#3fe6f2;--g-red:#ff8a8c;--g-pink:#ff8ca6;--g-gray:#d0d0d8;
+  --lg-fill:linear-gradient(rgb(255 255 255/calc(.24 - .06*var(--lg-t))),rgb(255 255 255/calc(.12 - .04*var(--lg-t)))),rgb(24 24 32/calc(.1 + .7*var(--lg-t)));
+  --lg-fill-dense:rgb(30 30 40/calc(.58 + .28*var(--lg-t)));
+  --lg-rim:inset 0 1.5px .5px rgba(255,255,255,.6),inset 0 0 0 .75px rgba(255,255,255,.26),inset 0 -1px 1px rgba(255,255,255,.2),inset 0 -9px 14px -11px rgba(0,0,0,.6);
+}
+
+/* 1 · the window sheet. Everything between it and the panes is clear. */
+html body{background:var(--wallpaper) fixed}
+html body .stage{background:var(--sheet)}
+html body #side.side{background:var(--side);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset -1px 0 0 rgba(255,255,255,.3),1px 0 0 var(--line)}
+html body #app.shell{box-shadow:var(--win-shadow)}
+html body #app.shell::after{content:"";position:absolute;inset:0;z-index:60;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1.5px .5px rgba(255,255,255,.75),inset 0 0 0 1px rgba(255,255,255,.34)}
+html[data-theme="dark"] body #app.shell::after{box-shadow:inset 0 1.5px .5px rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.16)}
+html body .stage #lgapp.leg,html body .stage .leg,html body .stage .leg .main,html body .stage :is(.lgph,.listcol,.nflist),html body .stage .leg .r2h{background:transparent}
+html body .stage .hglow{display:none}
+html body #bar.bar::before{background:color-mix(in srgb,rgb(var(--lg-rgb)) calc(22% + 30%*var(--lg-t)),transparent);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 -1px 0 var(--line)}
+html body .stage #lgapp .ktabs{background:none;border-bottom:0;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+html body #main .leg .comp.stick{background:none;pointer-events:none}
+html body #main .leg .comp.stick>*{pointer-events:auto;position:relative}
+/* text passing under the ask bar melts into blur instead of showing beneath it */
+html body #main .leg .comp.stick::before{content:"";position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%)}
+
+/* 2 · panes */
+html body #main .card:not(.flat),html body #main .w,html body .leg .sgcard,html body #main .mtool,html body #main .tg,
+html body .stage .lbc,html body .stage .leg :is(.ft2,.r2c,.pnl,.tcol,.nfnote,.lcard,.lpane),html body .stage .leg .ov{
+  background:var(--pane);border:0;border-radius:16px;box-shadow:var(--pane-lift)}
+html body #main .w .card:not(.flat),html body #main .leg .card .card{box-shadow:none}
+html body #main :is(a,button).card:not(.flat):hover,html body #main .tg:hover,html body .stage .lbc:hover,html body .stage .leg .ft2:hover{background:var(--ctl-fill-hov);border:0;box-shadow:var(--pane-lift)}
+html body #main .w.editing{box-shadow:inset 0 0 0 1.5px var(--brand),var(--pane-lift)}
+html body .stage .leg .tcard,html[data-theme="dark"] body .stage .leg .tcard{background:var(--ctl-fill);border-radius:12px;box-shadow:var(--ctl-lift)}
+html[data-theme="dark"] body .stage .leg .tcard{background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.06))}
+html body .stage .leg .tcard.on{box-shadow:0 0 0 2px var(--brand),var(--ctl-lift)}
+
+/* 3 · controls: every button is a raised lens */
+html body .stage :is(.btn,.chip,.pbtn,.src):not(.p,.vbtn,.d,.t,.dis),html body .stage .leg :is(.btn.s,.btn.s.fill,.chip,.fchip,.fchipx,.addp,.stc,.lchip,.engpill,.hsel):not(.p,.d,.on),
+html body #main .leg .ttool .l .fbtn,html body #main .leg .chiprow2 :is(.fchipx,.mi.people),html body .stage .leg .metarow.chiprow2 .mi,html body .stage .sel select,html body .stage .leg :is(.ksel select,.fbsel select),html body .stage .leg .fbseg span:not(.on){
+  background-image:var(--ctl-fill);background-color:transparent;color:var(--ink);box-shadow:var(--ctl-lift)}
+html body .stage :is(.btn,.chip,.pbtn,.src):not(.p,.vbtn,.d,.t,.dis):hover,html body .stage .leg :is(.btn.s,.chip,.fchip,.fchipx,.addp,.stc,.lchip,.engpill,.hsel):not(.p,.d,.on):hover{background-image:var(--ctl-fill-hov)}
+html body .stage :is(.btn.bad,.btn.dgb):not(.p){color:var(--dangerInk)}
+html body .btn.p,html body .leg .btn.p,html body .vbtn{background:linear-gradient(color-mix(in srgb,var(--brandFill) 88%,#fff),var(--brandFill) 40%);font-weight:600;text-shadow:0 .5px 1px rgba(0,50,120,.4);
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.85),inset 0 0 0 .75px rgba(255,255,255,.3),inset 0 -5px 7px -6px rgba(0,50,130,.35),0 0 0 .5px rgba(0,90,190,.4),0 6px 16px -3px rgba(0,136,255,.45)}
+html body .btn.p:hover,html body .leg .btn.p:hover,html body .vbtn:hover{background:var(--brandFillHov)}
+html body .leg .btn.p.dis,html body .btn.p:disabled,html body .btn.p[aria-disabled="true"]{background:var(--well);color:var(--ink2);text-shadow:none;box-shadow:none}
+html body :is(.seg,.themeseg),html body .leg .seg,html body .stage .viewseg{background:var(--well);box-shadow:var(--well-in)}
+html body .seg :is([aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],.on),html body .leg .seg>span.on,html body .stage .viewseg .on{background:linear-gradient(#fff,rgba(255,255,255,.82));color:#17171c;box-shadow:inset 0 1px .5px #fff,0 0 0 .5px rgba(30,40,100,.16),0 2px 6px rgba(30,40,100,.24)}
+html[data-theme="dark"] body .seg :is([aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],.on),html[data-theme="dark"] body .leg .seg>span.on,html[data-theme="dark"] body .stage .viewseg .on{background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.22));color:#fff;box-shadow:var(--ctl-lift)}
+html body .side .sfind,html body .stage .leg :is(.srch,.tsrch),html body .stage .tsearch,html body .field.big{background:var(--well);box-shadow:var(--well-in);color:var(--sec)}
+html body .stage .leg :is(.fbin,.inp,.input),html body .stage :is(.field,.input):not(.big){background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 .75px var(--line2),inset 0 1px 2px rgba(30,40,100,.12)}
+html[data-theme="dark"] body .stage .leg :is(.fbin,.inp,.input),html[data-theme="dark"] body .stage :is(.field,.input):not(.big){background:rgba(0,0,0,.24)}
+html body .side .ni.on,html body .side .ni.on:hover,html body .side .rc.on,html body .leg .views a.on{background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.16));box-shadow:var(--sel-lift)}
+html[data-theme="dark"] body .side .ni.on,html[data-theme="dark"] body .side .rc.on,html[data-theme="dark"] body .leg .views a.on{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.13))}
+html body .side .ni .ic{stroke-width:2.1}
+html body .tog[aria-checked="true"],html body .leg .tog.on{background:var(--brandFill);box-shadow:inset 0 1px 3px rgba(0,60,130,.35),inset 0 -.5px 0 rgba(255,255,255,.4)}
+html body .tog i,html body .leg .tog i{background:linear-gradient(#fff,#ececf4);box-shadow:inset 0 1px .5px #fff,0 0 0 .5px rgba(0,0,0,.08),0 2px 5px rgba(0,0,30,.34)}
+html body #layer :is(.btn,.chip,.pbtn):not(.p,.vbtn,.d,.t){background-image:var(--ctl-fill);box-shadow:var(--ctl-lift)}
+
+/* the chosen tab or filter is a raised lens, not a flat tint */
+html body .ptabs .ind,html body .leg :is(.tabs,.fbtabs) a::after{background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.56));box-shadow:var(--ctl-lift)}
+html[data-theme="dark"] body .ptabs .ind,html[data-theme="dark"] body .leg :is(.tabs,.fbtabs) a::after{background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.12))}
+html body .stage .leg :is(.fchip.on,.fbseg span.on){border:0;box-shadow:inset 0 0 0 1.5px var(--brand),var(--ctl-lift)}
+html body .side .ni.on .cnt{color:var(--ink)}
+
+/* icon tiles: a coloured glass block, lit from above, with a white glyph */
+html body :is(.tl,.tt,.ki,.sg .sgi,.lbi,.list .si),html body .stage #lgapp :is(.lbi,.h2t:not(.live),.ft2 .ti,.nt,.gl){
+  color:#fff;text-shadow:0 .5px 1px rgba(0,0,0,.28);background:linear-gradient(color-mix(in srgb,var(--tc,#5a6178) 84%,#fff),color-mix(in srgb,var(--tc,#5a6178) 93%,#000) 60%);
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.85),inset 0 0 0 .75px rgba(255,255,255,.28),inset 0 -6px 8px -6px rgba(0,0,0,.34),0 0 0 .5px rgba(0,0,30,.18),0 4px 10px -2px color-mix(in srgb,var(--tc,#646c84) 55%,transparent)}
+html body :is(.tl,.tt,.ki,.sg .sgi,.lbi) .ic,html body .leg :is(.lbi,.h2t,.ft2 .ti,.nt,.gl) .ic{color:#fff}
+html body .tt{--tc:var(--av)}
+html body .sg .sgi{--tc:color-mix(in srgb,var(--c) 82%,#101030)}
+.tl[data-t="hubspot"]{--tc:#d8430c}.tl[data-t="netsuite"]{--tc:#08f}.tl[data-t="fishbowl"]{--tc:#007a96}.tl[data-t="zendesk"]{--tc:#17855a}.tl[data-t="gcal"]{--tc:#2f6df0}.tl[data-t="gusto"]{--tc:#e0403f}.tl[data-t="meetings"]{--tc:#7a3fe0}.tl[data-t="notes"]{--tc:#b55c00}
+html body .ki{--tc:#6a55e0}html body .ki.bad{--tc:#e02a36}html body .ki.good{--tc:#1f9a42}html body .ki.info{--tc:#08f}html body .ki.warn{--tc:#c85e00}
+html body .lbc:nth-child(4n+1) .lbi{--tc:#08f}html body .lbc:nth-child(4n+2) .lbi{--tc:#d81b56}html body .lbc:nth-child(4n+3) .lbi{--tc:#1f9a42}html body .lbc:nth-child(4n) .lbi{--tc:#6a55e0}
+html body .leg .h2t{--tc:#08f}html body .leg .h2r.dic .h2t{--tc:#d81b56}
+html body .list .si{--tc:#8a3fd1}html body .leg .nt{--tc:#08f}html body .leg .nflist :nth-child(3n+1)>.nt{--tc:#1f9a42}html body .leg .nflist :nth-child(3n+2)>.nt{--tc:#8a3fd1}html body .leg .nflist :nth-child(3n)>.nt{--tc:#e06800}html body .leg .gl{--tc:var(--fcI,#6a55e0)}
+.leg .fc-1{--tc:#5b4fe8}.leg .fc-2{--tc:#b32ad0}.leg .fc-3{--tc:#12906a}.leg .fc-4{--tc:#cc5a00}.leg .fc-5{--tc:#de2450}.leg .fc-6{--tc:#007c8a}
+html body .av,html body .leg .faces i:not(.more){box-shadow:inset 0 1px .5px rgba(255,255,255,.75),inset 0 -5px 7px -5px rgba(0,0,0,.36),0 1px 3px rgba(0,0,30,.28);text-shadow:0 .5px 1px rgba(0,0,0,.25)}
+
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  html[data-theme="light"],html[data-theme="light"] .leg{--sheet:#fff;--side:#f2f2f6;--pane:#f5f5f8;--sunk:#ececf1;--bg-card:#f5f5f8;--ctl-fill:linear-gradient(#fff,#fff);--lg-fill:#fff;--lg-fill-dense:#fff}
+  html[data-theme="dark"],html[data-theme="dark"] .leg{--sheet:#1a1a20;--side:#24242b;--pane:#2a2a32;--sunk:#34343d;--bg-card:#2a2a32;--ctl-fill:linear-gradient(#3a3a44,#3a3a44);--lg-fill:#2a2a32;--lg-fill-dense:#2a2a32}
+}
+html body .stage .leg .ntask{background:var(--well);border-radius:10px}
+html body .leg .thm .btn{min-height:0}
+
+/* the live recording screen */
+html body .stage #lgapp .lcol{background:var(--pane);border:0;border-radius:16px;box-shadow:var(--pane-lift)}
+html body .stage #lgapp :is(.srcx,.lsug>span){background:var(--ctl-fill);border:0;box-shadow:var(--ctl-lift)}
+html body .stage #lgapp .srcx{border-radius:12px}
+html body .stage #lgapp .lsug>span{border-radius:var(--rF)}
+
+/* everything else that carries the accent uses the same system blue */
+html body .leg .bcore{background:radial-gradient(120% 90% at 30% 0,#66bcff,var(--brandFill) 58%)}
+html body .sh .bmark{background:linear-gradient(#4dadff,#08f 60%)}
+html body .stage #lgapp .sendb{background:var(--brandFill)}
